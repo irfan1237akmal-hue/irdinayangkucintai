@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>Untuk Irdina</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            text-align: center;
+            background-color: #00AA00;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-top: 50px;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 22px;
+            margin-top: 30px;
+            cursor: pointer;
+            border: none;
+            border-radius: 15px;
+            background-color: #FF69B4;
+            color: white;
+            box-shadow: 2px 2px 5px black;
+        }
+
+        #messages {
+            margin-top: 50px;
+            font-size: 36px;
+            line-height: 1.6;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            50% { transform: translateY(50vh); opacity: 0.8; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>❤️ Selamat datang Irdina yang saya cintai ❤️</h1>
+    <button id="startBtn">Start</button>
+
+    <div id="messages"></div>
+
+    <script>
+        // animasi hati
+        function createHeart() {
+            var heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerText = "❤️";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.fontSize = (20 + Math.random() * 30) + "px";
+            document.body.appendChild(heart);
+            setTimeout(function(){ heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 300);
+
+        // mesej keluar satu persatu
+        var startBtn = document.getElementById("startBtn");
+        var msgDiv = document.getElementById("messages");
+
+        startBtn.onclick = function() {
+            var messages = [
+                "Irdina, setiap detik bersamamu adalah mimpi yang menjadi nyata ❤️",
+                "Saya minta maaf sekiranya pernah melukakan hatimu sayang😔",
+                "Sayang adalah cahaya yang paling bermakna dalam hidup saya, cintaku yang abadi 💖"
+            ];
+            msgDiv.innerHTML = "";
+            var index = 0;
+
+            function showNext() {
+                if (index < messages.length) {
+                    var msg = document.createElement("div");
+                    msg.innerText = messages[index];
+                    msg.style.opacity = 0;
+                    msg.style.transition = "opacity 1s";
+                    msgDiv.appendChild(msg);
+
+                    setTimeout(function(){ msg.style.opacity = 1; }, 100);
+
+                    index++;
+                    setTimeout(showNext, 2500);
+                }
+            }
+
+            showNext();
+        }
+    </script>
+
+</body>
+</html>
